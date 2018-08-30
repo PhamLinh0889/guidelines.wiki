@@ -1,5 +1,6 @@
 ### handle eror
-`import axios from 'axios'
+```
+import axios from 'axios'
 import router from '../router'
 
 let axiosInstance = axios.create({
@@ -29,7 +30,8 @@ axiosInstance.interceptors.response.use((response) => {
 })
 
 export default axiosInstance
-`
+
+```
 ### before call api
 * add header authen
 ### handle response
