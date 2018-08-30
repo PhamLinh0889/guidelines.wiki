@@ -1,1 +1,3 @@
-Welcome to the guidelines wiki!
+# before call api
+
+# handle response
