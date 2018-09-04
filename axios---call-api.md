@@ -7,6 +7,10 @@ let axiosInstance = axios.create({
   baseURL: 'http://api.dingo.lc',
   timeout: 120000
 })
+const token = localStorage.getItem('user-token')
+if (token) {
+  axios.defaults.headers.common['Authorization'] = token
+}
 axiosInstance.interceptors.request.use(function (config) {
   console.log('axios interceptor before request-LinhPV')
   return config
@@ -21,7 +25,7 @@ axiosInstance.interceptors.response.use((response) => {
   return response
 }, (error) => {
   if (error.response.status === 401) {
-    console.log('loi 401')
+     this.$store.dispatch(AUTH_LOGOUT)
     return router.push({
       path: '/login'
     })
